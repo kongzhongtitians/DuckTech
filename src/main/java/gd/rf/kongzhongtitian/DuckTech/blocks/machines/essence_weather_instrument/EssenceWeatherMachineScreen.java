@@ -34,19 +34,19 @@ public class EssenceWeatherMachineScreen extends AbstractContainerScreen<Essence
         int y = this.topPos + BTN_Y;
 
         this.addRenderableWidget(Button.builder(
-                        Component.translatable("gui.ducktech.weather.clear"),
+                        Component.translatable("gui.ducktech.clear"),
                         b -> sendWeather(EssenceWeatherMachineBlockEntity.WEATHER_CLEAR))
                 .bounds(x, y, BTN_W, BTN_H)
                 .build());
 
         this.addRenderableWidget(Button.builder(
-                        Component.translatable("gui.ducktech.weather.rain"),
+                        Component.translatable("gui.ducktech.rain"),
                         b -> sendWeather(EssenceWeatherMachineBlockEntity.WEATHER_RAIN))
                 .bounds(x, y + BTN_GAP, BTN_W, BTN_H)
                 .build());
 
         this.addRenderableWidget(Button.builder(
-                        Component.translatable("gui.ducktech.weather.thunder"),
+                        Component.translatable("gui.ducktech.thunder"),
                         b -> sendWeather(EssenceWeatherMachineBlockEntity.WEATHER_THUNDER))
                 .bounds(x, y + BTN_GAP * 2, BTN_W, BTN_H)
                 .build());
