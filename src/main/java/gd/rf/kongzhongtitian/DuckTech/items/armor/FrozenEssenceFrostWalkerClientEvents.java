@@ -1,4 +1,4 @@
-package gd.rf.kongzhongtitian.DuckTech.items;
+package gd.rf.kongzhongtitian.DuckTech.items.armor;
 
 import gd.rf.kongzhongtitian.DuckTech.DuckTech;
 import gd.rf.kongzhongtitian.DuckTech.blocks.machines.essence_weather_instrument.EssenceWeatherMachineButtonPacketRegister;

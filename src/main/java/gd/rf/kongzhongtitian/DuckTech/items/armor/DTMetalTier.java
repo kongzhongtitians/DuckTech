@@ -1,5 +1,6 @@
-package gd.rf.kongzhongtitian.DuckTech.items;
+package gd.rf.kongzhongtitian.DuckTech.items.armor;
 
+import gd.rf.kongzhongtitian.DuckTech.items.DTItems;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import java.util.function.Supplier;

@@ -1,4 +1,4 @@
-package gd.rf.kongzhongtitian.DuckTech.items;
+package gd.rf.kongzhongtitian.DuckTech.items.armor;
 
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;

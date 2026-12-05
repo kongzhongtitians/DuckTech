@@ -1,4 +1,4 @@
-package gd.rf.kongzhongtitian.DuckTech.items;
+package gd.rf.kongzhongtitian.DuckTech.items.armor;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

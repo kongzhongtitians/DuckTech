@@ -1,4 +1,4 @@
-package gd.rf.kongzhongtitian.DuckTech.items;
+package gd.rf.kongzhongtitian.DuckTech.items.armor;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
@@ -23,20 +23,39 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * 冷冻精华盔甲。等级通过物品 NBT 标签 "Level"（1~5）判定，不区分物品 id。
- * - 护甲值随等级提升（1~5 级分别对应 1/4/5/2 → 3/7/8/4 等防御数组）
- * - 耐久基准来自 FrozenEssenceArmorMaterial
+ * 基础精华盔甲。等级通过物品 NBT 标签 "Level"（1~3）判定，不区分物品 id。
+ * - 每件护甲值 = 等级值（1 级 1 点、2 级 2 点、3 级 3 点）
+ * - 耐久度 = 50 × 等级（1 级 50、2 级 100、3 级 150）
  * 未设置标签时默认按 1 级处理。
  * 自动降级替换：非 1 级的盔甲耐久耗尽时不会损坏，而是自动降低 1 级并回满耐久；
  * 1 级盔甲耐久耗尽则按原版逻辑正常损坏消失。
- * 套装效果见 FrozenEssenceArmorHandler：
- * 集齐四件 → 水下呼吸 + 水下速掘；四件套均 ≥3 级 → 冰霜行者。
  */
-public class FrozenEssenceArmorItem extends ArmorItem {
+public class BasicEssenceArmorItem extends ArmorItem {
 
-    public static final String LEVEL_TAG = BasicEssenceArmorItem.LEVEL_TAG;
-    public static final int MAX_LEVEL = BasicEssenceArmorItem.MAX_LEVEL;
-    private static final int[] BASE_DURABILITY = FrozenEssenceArmorMaterial.DURABILITY;
+    public static final String LEVEL_TAG = "Level";
+    public static final int MAX_LEVEL = 20;
+    private static final int[] BASE_DURABILITY = BasicEssenceArmorMaterial.DURABILITY;
+    private static final int[] BASE_DEFENSE = BasicEssenceArmorMaterial.DEFENSE;
+    //1,4,5,2
+    private static final int[] SECOND_DEFENSE = new int[]{2,4,5,2};
+    private static final int[] THIRD_DEFENSE = new int[]{2,4,6,2};
+    private static final int[] FORTH_DEFENSE = new int[]{2, 5, 6, 2};
+    private static final int[] FIFTH_DEFENSE = new int[]{2, 5, 6, 3};
+    private static final int[] SIXTH_DEFENSE = new int[]{2, 5, 6, 3};
+    private static final int[] SEVENTH_DEFENSE = new int[]{3, 5, 6, 3};
+    private static final int[] EIGHTH_DEFENSE = new int[]{3, 5, 7, 3};
+    private static final int[] NINTH_DEFENSE = new int[]{3, 6, 7, 3};
+    private static final int[] TENTH_DEFENSE = new int[]{3, 6, 7, 3};
+    private static final int[] ELEVENTH_DEFENSE = new int[]{3, 6, 7, 3};
+    private static final int[] TWELFTH_DEFENSE = new int[]{3, 6, 7, 3};
+    private static final int[] THIRTEENTH_DEFENSE = new int[]{3, 6, 7, 3};
+    private static final int[] FOURTEENTH_DEFENSE = new int[]{3, 6, 7, 3};
+    private static final int[] FIFTEENTH_DEFENSE = new int[]{3, 6, 7, 3};
+    private static final int[] SIXTEENTH_DEFENSE = new int[]{3, 6, 8, 3};
+    private static final int[] SEVENTEENTH_DEFENSE = new int[]{3, 6, 8, 3};
+    private static final int[] EIGHTEENTH_DEFENSE = new int[]{3, 6, 8, 3};
+    private static final int[] NINETEENTH_DEFENSE = new int[]{3, 6, 8, 3};
+    private static final int[] TWENTIETH_DEFENSE = new int[]{3, 7, 8, 4};
 
     // 靴/腿/胸/头 的护甲属性修饰符 UUID（与原版标准值一致）
     private static final UUID[] ARMOR_MODIFIER_UUID_PER_SLOT = new UUID[]{
@@ -46,11 +65,10 @@ public class FrozenEssenceArmorItem extends ArmorItem {
             UUID.fromString("2AD3F246-FEE1-4E67-B886-69FF380E1F22")
     };
 
-    public FrozenEssenceArmorItem(ArmorMaterial material, Type type, Properties properties) {
+    public BasicEssenceArmorItem(ArmorMaterial material, Type type, Properties properties) {
         super(material, type, properties);
     }
 
-    /** 读取物品的等级，越界时夹到 1~3，未设置返回 1。 */
     public static int getLevel(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         if (tag != null && tag.contains(LEVEL_TAG, CompoundTag.TAG_INT)) {
@@ -70,10 +88,38 @@ public class FrozenEssenceArmorItem extends ArmorItem {
         return BASE_DURABILITY[type.getSlot().getIndex()];
     }
 
-    /** 禁用铁砧修复：冷冻精华盔甲仅通过降级回满耐久 / 注射机升级维护。 */
+    /** 禁用铁砧修复：基础精华盔甲仅通过降级回满耐久 / 注射机升级维护。 */
     @Override
     public boolean isRepairable(ItemStack stack) {
         return false;
+    }
+
+    public static int[] getDefense(int level) {
+        int[] defense;
+        switch (level){
+            case 1:defense=BASE_DEFENSE;break;
+            case 2:defense=SECOND_DEFENSE;break;
+            case 3:defense=THIRD_DEFENSE;break;
+            case 4:defense=FORTH_DEFENSE;break;
+            case 5:defense=FIFTH_DEFENSE;break;
+            case 6:defense=SIXTH_DEFENSE;break;
+            case 7:defense=SEVENTH_DEFENSE;break;
+            case 8:defense=EIGHTH_DEFENSE;break;
+            case 9:defense=NINTH_DEFENSE;break;
+            case 10:defense=TENTH_DEFENSE;break;
+            case 11:defense=ELEVENTH_DEFENSE;break;
+            case 12:defense=TWELFTH_DEFENSE;break;
+            case 13:defense=THIRTEENTH_DEFENSE;break;
+            case 14:defense=FOURTEENTH_DEFENSE;break;
+            case 15:defense=FIFTEENTH_DEFENSE;break;
+            case 16:defense=SIXTEENTH_DEFENSE;break;
+            case 17:defense=SEVENTEENTH_DEFENSE;break;
+            case 18:defense=EIGHTEENTH_DEFENSE;break;
+            case 19:defense=NINETEENTH_DEFENSE;break;
+            case 20:defense=TWENTIETH_DEFENSE;break;
+            default:defense=new int[]{1, 1, 1, 1};break;
+        }
+        return defense;
     }
 
     /** 按 NBT 等级返回护甲值属性（护甲值 = 等级）。 */
@@ -82,11 +128,11 @@ public class FrozenEssenceArmorItem extends ArmorItem {
         if (slot != this.type.getSlot()) {
             return ImmutableMultimap.of();
         }
-        int[] defense = BasicEssenceArmorItem.getDefense(getLevel(stack));;
+        int[] defense = getDefense(getLevel(stack));;
         ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
         builder.put(Attributes.ARMOR,
                 new AttributeModifier(ARMOR_MODIFIER_UUID_PER_SLOT[slot.getIndex()],
-                        "Frozen Essence armor modifier", defense[type.getSlot().getIndex()], AttributeModifier.Operation.ADDITION));
+                        "Basic Essence armor modifier", defense[type.getSlot().getIndex()], AttributeModifier.Operation.ADDITION));
         return builder.build();
     }
 
