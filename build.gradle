@@ -121,8 +121,10 @@ dependencies {
     implementation fg.deobf("maven.modrinth:biFKOqEN:wDUIw89M")
 
     jarJar("app.netlify.kongzhongtitian:PipeUtilities:[1.20.1forge-1.0.15,)")
-    jarJar("maven.modrinth:biFKOqEN:[wDUIw89M,)")
-
+    jarJar("maven.modrinth:biFKOqEN:[wDUIw89M]") { // 或者用 [1.0,)
+        jarJar.pin(it, "wDUIw89M")
+        transitive = false // 强烈建议：避免解析不存在的传递依赖
+    }
     runtimeOnly fg.deobf("cn.ksmcbrigade:mcmod-doll:1.0")
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
