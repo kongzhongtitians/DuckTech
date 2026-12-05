@@ -1,6 +1,5 @@
 package gd.rf.kongzhongtitian.DuckTech.items;
 
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import java.util.function.Supplier;
