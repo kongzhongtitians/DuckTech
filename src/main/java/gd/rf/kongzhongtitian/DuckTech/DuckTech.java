@@ -9,8 +9,8 @@ import gd.rf.kongzhongtitian.DuckTech.enchantments.DTEnchantments;
 import gd.rf.kongzhongtitian.DuckTech.entities.DTEntities;
 import gd.rf.kongzhongtitian.DuckTech.items.DTCreativeTab;
 import gd.rf.kongzhongtitian.DuckTech.items.DTItems;
-import gd.rf.kongzhongtitian.DuckTech.keys.FrozenEssenceFrostWalkerTogglePacket;
-import gd.rf.kongzhongtitian.DuckTech.keys.FrozenEssenceKeyMappings;
+import gd.rf.kongzhongtitian.DuckTech.keys.TogglePacket;
+import gd.rf.kongzhongtitian.DuckTech.keys.DTKeyMappings;
 import gd.rf.kongzhongtitian.DuckTech.recipe.DTRecipe;
 import gd.rf.kongzhongtitian.DuckTech.recipe.DTRecipeSerializers;
 import gd.rf.kongzhongtitian.DuckTech.sounds.DTSounds;
@@ -88,8 +88,8 @@ public class DuckTech {
             return;
         }
 
-        while (FrozenEssenceKeyMappings.TOGGLE_FROST_WALKER.consumeClick()) {
-            EssenceWeatherMachineButtonPacketRegister.CHANNEL.sendToServer(new FrozenEssenceFrostWalkerTogglePacket());
+        while (DTKeyMappings.TOGGLE_FROST_WALKER.consumeClick()) {
+            EssenceWeatherMachineButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
         }
     }
 }

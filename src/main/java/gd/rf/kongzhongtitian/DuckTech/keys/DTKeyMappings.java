@@ -11,7 +11,7 @@ import net.minecraftforge.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
 @Mod.EventBusSubscriber(modid = DuckTech.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-public class FrozenEssenceKeyMappings {
+public class DTKeyMappings {
     public static final String CATEGORY = "DuckTech";
     public static final KeyMapping TOGGLE_FROST_WALKER = new KeyMapping(
             "Toggle Frost Walker",

@@ -1,6 +1,6 @@
 package gd.rf.kongzhongtitian.DuckTech.items.armor;
 
-import gd.rf.kongzhongtitian.DuckTech.keys.FrozenEssenceFrostWalkerTogglePacket;
+import gd.rf.kongzhongtitian.DuckTech.keys.TogglePacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.FluidTags;
@@ -45,8 +45,8 @@ public class FrozenEssenceArmorHandler {
 
     private static boolean isFrostWalkerEnabled(Player player) {
         CompoundTag tag = player.getPersistentData();
-        return !tag.contains(FrozenEssenceFrostWalkerTogglePacket.ENABLED_TAG)
-                || tag.getBoolean(FrozenEssenceFrostWalkerTogglePacket.ENABLED_TAG);
+        return !tag.contains(TogglePacket.ENABLED_TAG)
+                || tag.getBoolean(TogglePacket.ENABLED_TAG);
     }
 
     @SubscribeEvent

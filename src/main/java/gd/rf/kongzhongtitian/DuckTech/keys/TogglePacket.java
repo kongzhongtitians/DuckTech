@@ -9,19 +9,19 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-public class FrozenEssenceFrostWalkerTogglePacket {
+public class TogglePacket {
     public static final String ENABLED_TAG = "ducktech_frost_walker_enabled";
 
-    public FrozenEssenceFrostWalkerTogglePacket() {
+    public TogglePacket() {
     }
 
-    public FrozenEssenceFrostWalkerTogglePacket(FriendlyByteBuf buf) {
+    public TogglePacket(FriendlyByteBuf buf) {
     }
 
     public void encode(FriendlyByteBuf buf) {
     }
 
-    public static void handle(FrozenEssenceFrostWalkerTogglePacket msg, Supplier<NetworkEvent.Context> supplier) {
+    public static void handle(TogglePacket msg, Supplier<NetworkEvent.Context> supplier) {
         NetworkEvent.Context ctx = supplier.get();
         ctx.enqueueWork(() -> {
             ServerPlayer player = ctx.getSender();

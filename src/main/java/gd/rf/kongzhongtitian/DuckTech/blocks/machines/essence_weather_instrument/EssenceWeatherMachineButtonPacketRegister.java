@@ -1,7 +1,7 @@
 package gd.rf.kongzhongtitian.DuckTech.blocks.machines.essence_weather_instrument;
 
 import gd.rf.kongzhongtitian.DuckTech.DuckTech;
-import gd.rf.kongzhongtitian.DuckTech.keys.FrozenEssenceFrostWalkerTogglePacket;
+import gd.rf.kongzhongtitian.DuckTech.keys.TogglePacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -34,10 +34,10 @@ public final class EssenceWeatherMachineButtonPacketRegister {
                     .decoder(EssenceWeatherMachineButtonPacket::new)
                     .consumerMainThread(EssenceWeatherMachineButtonPacket::handle)
                     .add();
-            CHANNEL.messageBuilder(FrozenEssenceFrostWalkerTogglePacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                    .encoder(FrozenEssenceFrostWalkerTogglePacket::encode)
-                    .decoder(FrozenEssenceFrostWalkerTogglePacket::new)
-                    .consumerMainThread(FrozenEssenceFrostWalkerTogglePacket::handle)
+            CHANNEL.messageBuilder(TogglePacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                    .encoder(TogglePacket::encode)
+                    .decoder(TogglePacket::new)
+                    .consumerMainThread(TogglePacket::handle)
                     .add();
         });
     }
