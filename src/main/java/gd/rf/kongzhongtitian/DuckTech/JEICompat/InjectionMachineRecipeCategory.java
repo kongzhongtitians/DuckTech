@@ -93,7 +93,7 @@ public class InjectionMachineRecipeCategory implements IRecipeCategory<Injection
             // 升级配方：实际产物是继承输入的“等级+1”精华盔甲，给输出加提示
             if (recipe.getOutputTransform() == InjectionMachineRecipe.TRANSFORM_ARMOR_LEVEL_UP) {
                 out = out.copy();
-                out.setHoverName(Component.translatable("gui.ducktech.injection.level_up_output"));
+                out.setHoverName(Component.translatable("gui.ducktech.level_up_output"));
             }
             iRecipeLayoutBuilder.addSlot(RecipeIngredientRole.OUTPUT, 108, 34).setBackground(slot.build(),-1,-1)
                     .addItemStack(out);
