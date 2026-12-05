@@ -138,11 +138,11 @@
   "gui.ducktech.remaining":"将要生成的橡胶: ",
   "gui.ducktech.mode":"模式: ",
   "gui.ducktech.progress":"进度: ",
-  "gui.ducktech.weather.clear": "晴",
-  "gui.ducktech.weather.rain": "雨",
-  "gui.ducktech.weather.thunder": "雷暴",
+  "gui.ducktech.clear": "晴",
+  "gui.ducktech.rain": "雨",
+  "gui.ducktech.thunder": "雷暴",
   "gui.ducktech.downgrade": "你的 %s 级装备已降级！",
-  "gui.ducktech.injection.level_up_output": "精华盔甲（等级+1）",
+  "gui.ducktech.level_up_output": "精华盔甲（等级+1）",
 
   "block.ducktech.meow_machine": "喵呜机 (精华转化机)",
 
