@@ -1,4 +1,4 @@
-package gd.rf.kongzhongtitian.DuckTech.items.armor;
+package gd.rf.kongzhongtitian.DuckTech.keys;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import gd.rf.kongzhongtitian.DuckTech.DuckTech;

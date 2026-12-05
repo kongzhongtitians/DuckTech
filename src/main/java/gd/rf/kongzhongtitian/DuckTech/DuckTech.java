@@ -1,6 +1,7 @@
 package gd.rf.kongzhongtitian.DuckTech;
 
 import gd.rf.kongzhongtitian.DuckTech.blocks.gui.DTMenu;
+import gd.rf.kongzhongtitian.DuckTech.blocks.machines.essence_weather_instrument.EssenceWeatherMachineButtonPacketRegister;
 import gd.rf.kongzhongtitian.DuckTech.blocks.reg.DTBlockEntity;
 import gd.rf.kongzhongtitian.DuckTech.blocks.reg.DTBlocks;
 import gd.rf.kongzhongtitian.DuckTech.config.DTConfig;
@@ -8,6 +9,8 @@ import gd.rf.kongzhongtitian.DuckTech.enchantments.DTEnchantments;
 import gd.rf.kongzhongtitian.DuckTech.entities.DTEntities;
 import gd.rf.kongzhongtitian.DuckTech.items.DTCreativeTab;
 import gd.rf.kongzhongtitian.DuckTech.items.DTItems;
+import gd.rf.kongzhongtitian.DuckTech.keys.FrozenEssenceFrostWalkerTogglePacket;
+import gd.rf.kongzhongtitian.DuckTech.keys.FrozenEssenceKeyMappings;
 import gd.rf.kongzhongtitian.DuckTech.recipe.DTRecipe;
 import gd.rf.kongzhongtitian.DuckTech.recipe.DTRecipeSerializers;
 import gd.rf.kongzhongtitian.DuckTech.sounds.DTSounds;
@@ -15,7 +18,9 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
@@ -74,6 +79,17 @@ public class DuckTech {
                 ItemBlockRenderTypes.setRenderLayer(DTBlocks.MEOW_MACHINE.get(), RenderType.cutout());
                 LOGGER.info("DuckTech Client Setup.");
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+
+        while (FrozenEssenceKeyMappings.TOGGLE_FROST_WALKER.consumeClick()) {
+            EssenceWeatherMachineButtonPacketRegister.CHANNEL.sendToServer(new FrozenEssenceFrostWalkerTogglePacket());
         }
     }
 }

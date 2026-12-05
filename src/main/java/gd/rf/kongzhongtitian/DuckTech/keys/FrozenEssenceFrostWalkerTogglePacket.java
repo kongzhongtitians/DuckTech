@@ -1,4 +1,4 @@
-package gd.rf.kongzhongtitian.DuckTech.items.armor;
+package gd.rf.kongzhongtitian.DuckTech.keys;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;

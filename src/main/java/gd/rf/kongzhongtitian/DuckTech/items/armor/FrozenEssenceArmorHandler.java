@@ -1,5 +1,6 @@
 package gd.rf.kongzhongtitian.DuckTech.items.armor;
 
+import gd.rf.kongzhongtitian.DuckTech.keys.FrozenEssenceFrostWalkerTogglePacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.FluidTags;

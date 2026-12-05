@@ -1,7 +1,7 @@
 package gd.rf.kongzhongtitian.DuckTech.blocks.machines.essence_weather_instrument;
 
 import gd.rf.kongzhongtitian.DuckTech.DuckTech;
-import gd.rf.kongzhongtitian.DuckTech.items.armor.FrozenEssenceFrostWalkerTogglePacket;
+import gd.rf.kongzhongtitian.DuckTech.keys.FrozenEssenceFrostWalkerTogglePacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
