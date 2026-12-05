@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "ducktech:item/0/aluminum_shovel"
+    "layer0": "ducktech:item/aluminum_shovel"
   }
 }
