@@ -138,11 +138,11 @@
   "gui.ducktech.remaining":"Rubber that is about to be produced: ",
   "gui.ducktech.mode":"Mode: ",
   "gui.ducktech.progress":"Progress: ",
-  "gui.ducktech.weather.clear": "Clear",
-  "gui.ducktech.weather.rain": "Rain",
-  "gui.ducktech.weather.thunder": "Thunder",
+  "gui.ducktech.clear": "Clear",
+  "gui.ducktech.rain": "Rain",
+  "gui.ducktech.thunder": "Thunder",
   "gui.ducktech.downgrade": "Your %s level equipment has been downgraded!",
-  "gui.ducktech.injection.level_up_output": "Basic Essence Armor (Level+1)",
+  "gui.ducktech.level_up_output": "Basic Essence Armor (Level+1)",
 
   "block.ducktech.meow_machine": "Meow Machine (Essence Conversion Machine)",
 
