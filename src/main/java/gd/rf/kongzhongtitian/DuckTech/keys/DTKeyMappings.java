@@ -12,9 +12,9 @@ import org.lwjgl.glfw.GLFW;
 
 @Mod.EventBusSubscriber(modid = DuckTech.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DTKeyMappings {
-    public static final String CATEGORY = "DuckTech";
-    public static final KeyMapping TOGGLE_FROST_WALKER = new KeyMapping(
-            "Toggle Frost Walker",
+    public static final String CATEGORY = DuckTech.MODID;
+    public static final KeyMapping ARMOR_SKILL_1 = new KeyMapping(
+            "gui.ducktech.armor_skill_1",
             KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_F,
