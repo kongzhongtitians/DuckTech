@@ -143,6 +143,9 @@
   "gui.ducktech.thunder": "Thunder",
   "gui.ducktech.downgrade": "Your %s level equipment has been downgraded!",
   "gui.ducktech.level_up_output": "Basic Essence Armor (Level+1)",
+  "gui.ducktech.armor_skill_1": "Armor Skill 1",
+  "gui.ducktech.armor_skill_2": "Armor Skill 2",
+  "gui.ducktech.armor_skill_3": "Armor Skill 3",
 
   "block.ducktech.meow_machine": "Meow Machine (Essence Conversion Machine)",
 
