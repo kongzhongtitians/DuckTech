@@ -1,6 +1,7 @@
-package gd.rf.kongzhongtitian.DuckTech.blocks.machines.essence_weather_instrument;
+package gd.rf.kongzhongtitian.DuckTech.api;
 
 import gd.rf.kongzhongtitian.DuckTech.DuckTech;
+import gd.rf.kongzhongtitian.DuckTech.blocks.machines.essence_weather_instrument.EssenceWeatherMachineButtonPacket;
 import gd.rf.kongzhongtitian.DuckTech.keys.TogglePacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -11,7 +12,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 @Mod.EventBusSubscriber(modid = DuckTech.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
-public final class EssenceWeatherMachineButtonPacketRegister {
+public final class ButtonPacketRegister {
 
     private static final String PROTOCOL_VERSION = "2";
 
@@ -22,7 +23,7 @@ public final class EssenceWeatherMachineButtonPacketRegister {
             PROTOCOL_VERSION::equals
     );
 
-    private EssenceWeatherMachineButtonPacketRegister() {
+    private ButtonPacketRegister() {
     }
 
     @SubscribeEvent

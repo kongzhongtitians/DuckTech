@@ -2,6 +2,7 @@ package gd.rf.kongzhongtitian.DuckTech.blocks.machines.essence_weather_instrumen
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import gd.rf.kongzhongtitian.DuckTech.DuckTech;
+import gd.rf.kongzhongtitian.DuckTech.api.ButtonPacketRegister;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -55,7 +56,7 @@ public class EssenceWeatherMachineScreen extends AbstractContainerScreen<Essence
     private void sendWeather(int mode) {
         EssenceWeatherMachineBlockEntity be = this.menu.getBlockEntity();
         if (be != null) {
-            EssenceWeatherMachineButtonPacketRegister.CHANNEL.sendToServer(
+            ButtonPacketRegister.CHANNEL.sendToServer(
                     new EssenceWeatherMachineButtonPacket(be.getBlockPos(), mode));
         }
     }

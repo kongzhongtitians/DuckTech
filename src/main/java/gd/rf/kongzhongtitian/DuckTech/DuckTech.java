@@ -1,7 +1,6 @@
 package gd.rf.kongzhongtitian.DuckTech;
 
 import gd.rf.kongzhongtitian.DuckTech.blocks.gui.DTMenu;
-import gd.rf.kongzhongtitian.DuckTech.blocks.machines.essence_weather_instrument.EssenceWeatherMachineButtonPacketRegister;
 import gd.rf.kongzhongtitian.DuckTech.blocks.reg.DTBlockEntity;
 import gd.rf.kongzhongtitian.DuckTech.blocks.reg.DTBlocks;
 import gd.rf.kongzhongtitian.DuckTech.config.DTConfig;
@@ -9,7 +8,6 @@ import gd.rf.kongzhongtitian.DuckTech.enchantments.DTEnchantments;
 import gd.rf.kongzhongtitian.DuckTech.entities.DTEntities;
 import gd.rf.kongzhongtitian.DuckTech.items.DTCreativeTab;
 import gd.rf.kongzhongtitian.DuckTech.items.DTItems;
-import gd.rf.kongzhongtitian.DuckTech.keys.TogglePacket;
 import gd.rf.kongzhongtitian.DuckTech.keys.DTKeyMappings;
 import gd.rf.kongzhongtitian.DuckTech.recipe.DTRecipe;
 import gd.rf.kongzhongtitian.DuckTech.recipe.DTRecipeSerializers;
@@ -38,14 +36,6 @@ public class DuckTech {
 
     public DuckTech(FMLJavaModLoadingContext context)
     {
-        DTConfig.register();
-        IEventBus modEventBus = context.getModEventBus();
-        modEventBus.addListener(this::onConstructMod);
-
-        if(FMLLoader.getDist().isClient()){
-            modEventBus.addListener(DTClientEvents::onClientSetup);
-        }
-
         LOGGER.info("|----l  |    |  /----  |  / --------- |----  /----  |");
         LOGGER.info("|     | |    | |     l | /      |     |     |     l |");
         LOGGER.info("|     | |    | |       |/       |     |     |       |");
@@ -53,7 +43,14 @@ public class DuckTech {
         LOGGER.info("|     | |    | |       |l       |     |     |       |    |");
         LOGGER.info("|     | |    | |     / | l      |     |     |     / |    |");
         LOGGER.info("|----/  l----|  l----  |  l     |     |----  l----  |    |");
-        LOGGER.info("DuckTech Version:Internal Testing");
+        LOGGER.info("DuckTech Version:Internal Testing for 1.20.1");
+        DTConfig.register();
+        IEventBus modEventBus = context.getModEventBus();
+        modEventBus.addListener(this::onConstructMod);
+
+        if(FMLLoader.getDist().isClient()){
+            modEventBus.addListener(DTClientEvents::onClientSetup);
+        }
 
         DTCreativeTab.CREATIVE_TABS.register(modEventBus);
         DTSounds.SOUND_EVENTS.register(modEventBus);

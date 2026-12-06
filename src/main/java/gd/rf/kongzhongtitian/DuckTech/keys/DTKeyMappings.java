@@ -2,7 +2,7 @@ package gd.rf.kongzhongtitian.DuckTech.keys;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import gd.rf.kongzhongtitian.DuckTech.DuckTech;
-import gd.rf.kongzhongtitian.DuckTech.blocks.machines.essence_weather_instrument.EssenceWeatherMachineButtonPacketRegister;
+import gd.rf.kongzhongtitian.DuckTech.api.ButtonPacketRegister;
 import net.minecraft.client.KeyMapping;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
@@ -45,13 +45,13 @@ public class DTKeyMappings {
 
     public static void loadKey(){
         while (DTKeyMappings.ARMOR_SKILL_1.consumeClick()) {
-            EssenceWeatherMachineButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
+            ButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
         }
         while (DTKeyMappings.ARMOR_SKILL_2.consumeClick()) {
-            EssenceWeatherMachineButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
+            ButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
         }
         while (DTKeyMappings.ARMOR_SKILL_3.consumeClick()) {
-            EssenceWeatherMachineButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
+            ButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
         }
     }
 }
