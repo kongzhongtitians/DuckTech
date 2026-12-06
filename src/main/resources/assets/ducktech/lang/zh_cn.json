@@ -143,6 +143,9 @@
   "gui.ducktech.thunder": "雷暴",
   "gui.ducktech.downgrade": "你的 %s 级装备已降级！",
   "gui.ducktech.level_up_output": "精华盔甲（等级+1）",
+  "gui.ducktech.armor_skill_1": "盔甲技能 1",
+  "gui.ducktech.armor_skill_2": "盔甲技能 2",
+  "gui.ducktech.armor_skill_3": "盔甲技能 3",
 
   "block.ducktech.meow_machine": "喵呜机 (精华转化机)",
 
