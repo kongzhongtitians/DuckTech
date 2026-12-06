@@ -20,9 +20,25 @@ public class DTKeyMappings {
             GLFW.GLFW_KEY_F,
             CATEGORY
     );
+    public static final KeyMapping ARMOR_SKILL_2 = new KeyMapping(
+            "gui.ducktech.armor_skill_2",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_F,
+            CATEGORY
+    );
+    public static final KeyMapping ARMOR_SKILL_3 = new KeyMapping(
+            "gui.ducktech.armor_skill_3",
+            KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_F,
+            CATEGORY
+    );
 
     @SubscribeEvent
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
-        event.register(TOGGLE_FROST_WALKER);
+        event.register(ARMOR_SKILL_1);
+        event.register(ARMOR_SKILL_2);
+        event.register(ARMOR_SKILL_3);
     }
 }
