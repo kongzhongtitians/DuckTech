@@ -87,9 +87,6 @@ public class DuckTech {
         if (event.phase != TickEvent.Phase.END) {
             return;
         }
-
-        while (DTKeyMappings.TOGGLE_FROST_WALKER.consumeClick()) {
-            EssenceWeatherMachineButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
-        }
+        DTKeyMappings.loadKey();
     }
 }
