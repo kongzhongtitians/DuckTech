@@ -9,7 +9,6 @@ import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import org.lwjgl.glfw.GLFW;
 
 @Mod.EventBusSubscriber(modid = DuckTech.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DTKeyMappings {
@@ -17,22 +16,19 @@ public class DTKeyMappings {
     public static final KeyMapping ARMOR_SKILL_1 = new KeyMapping(
             "gui.ducktech.armor_skill_1",
             KeyConflictContext.IN_GAME,
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_F,
+            InputConstants.UNKNOWN,
             CATEGORY
     );
     public static final KeyMapping ARMOR_SKILL_2 = new KeyMapping(
             "gui.ducktech.armor_skill_2",
             KeyConflictContext.IN_GAME,
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_F,
+            InputConstants.UNKNOWN,
             CATEGORY
     );
     public static final KeyMapping ARMOR_SKILL_3 = new KeyMapping(
             "gui.ducktech.armor_skill_3",
             KeyConflictContext.IN_GAME,
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_F,
+            InputConstants.UNKNOWN,
             CATEGORY
     );
 
