@@ -19,3 +19,5 @@ run/
 
 # 避免忽略gradle-wrapper.jar
 !gradle/wrapper/gradle-wrapper.jar
+
+state/
