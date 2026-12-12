@@ -128,55 +128,58 @@ public class RecipeOutputUtil {
      * @return 生成是否成功
      */
     public static boolean produceOutputs(List<ItemStack> outputs, ItemStackHandler itemStackHandler, List<Integer> outputSlotIndices) {
-        // 获取当前输出槽位状态
+        if (outputs.isEmpty()) {
+            return true;
+        }
+
+        // 放置前基于最新槽位状态再校验一次；放不下就直接返回 false，
+        // 不修改任何输出槽位，由调用方决定是否扣原料 / 重置进度。
         List<ItemStack> outputSlots = new ArrayList<>();
         for (Integer slotIndex : outputSlotIndices) {
             outputSlots.add(itemStackHandler.getStackInSlot(slotIndex));
         }
-
-        // 检查是否能放入所有输出物品
         if (!canFitOutputs(outputs, outputSlots)) {
             return false;
         }
 
         // 放置每个输出物品
         for (ItemStack output : outputs) {
-            ItemStack resultCopy = output.copy();
-
-            // 获取输出槽位引用
-            List<ItemStack> currentOutputSlots = new ArrayList<>();
-            for (Integer slotIndex : outputSlotIndices) {
-                currentOutputSlots.add(itemStackHandler.getStackInSlot(slotIndex));
+            if (output.isEmpty()) {
+                continue;
             }
+            ItemStack remaining = output.copy();
 
-            // 首先尝试合并到已有堆栈
-            for (int i = 0; i < currentOutputSlots.size(); i++) {
-                ItemStack slot = currentOutputSlots.get(i);
-                if (!slot.isEmpty() && ItemStack.isSameItemSameTags(slot, resultCopy)) {
+            // 首先尝试合并到同类已有堆栈；每放一个输出都重新读取槽位，避免快照过期
+            for (int i = 0; i < outputSlotIndices.size() && !remaining.isEmpty(); i++) {
+                int slotIndex = outputSlotIndices.get(i);
+                ItemStack slot = itemStackHandler.getStackInSlot(slotIndex);
+                if (!slot.isEmpty() && ItemStack.isSameItemSameTags(slot, remaining)) {
                     int space = slot.getMaxStackSize() - slot.getCount();
-                    if (space >= resultCopy.getCount()) {
-                        slot.grow(resultCopy.getCount());
-                        itemStackHandler.setStackInSlot(outputSlotIndices.get(i), slot);
-                        resultCopy = ItemStack.EMPTY;
-                        break;
-                    } else if (space > 0) {
-                        resultCopy.shrink(space);
-                        slot.grow(space);
-                        itemStackHandler.setStackInSlot(outputSlotIndices.get(i), slot);
+                    int merge = Math.min(space, remaining.getCount());
+                    if (merge > 0) {
+                        slot.grow(merge);
+                        remaining.shrink(merge);
+                        itemStackHandler.setStackInSlot(slotIndex, slot);
                     }
                 }
             }
 
             // 然后尝试放入空槽
-            if (!resultCopy.isEmpty()) {
-                for (int i = 0; i < currentOutputSlots.size(); i++) {
-                    ItemStack slot = currentOutputSlots.get(i);
+            if (!remaining.isEmpty()) {
+                for (int i = 0; i < outputSlotIndices.size(); i++) {
+                    int slotIndex = outputSlotIndices.get(i);
+                    ItemStack slot = itemStackHandler.getStackInSlot(slotIndex);
                     if (slot.isEmpty()) {
-                        itemStackHandler.setStackInSlot(outputSlotIndices.get(i), resultCopy.copy());
-                        resultCopy = ItemStack.EMPTY;
+                        itemStackHandler.setStackInSlot(slotIndex, remaining.copy());
+                        remaining = ItemStack.EMPTY;
                         break;
                     }
                 }
+            }
+
+            // 理论上前置校验已经保证放得下；仍有剩余说明状态异常，返回失败，禁止静默丢物品
+            if (!remaining.isEmpty()) {
+                return false;
             }
         }
 

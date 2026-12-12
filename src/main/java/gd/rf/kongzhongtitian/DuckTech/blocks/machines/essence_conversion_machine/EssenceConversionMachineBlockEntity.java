@@ -58,14 +58,15 @@ public class EssenceConversionMachineBlockEntity extends DTBaseProcessingBlockEn
             setChanged();
 
             if (progress >= maxProgress) {
-                craftItem(recipe.get());
-                resetProgress();
-                if (!level.isClientSide()&& DTConfig.switch_sound()) {
-                    level.playSound(null, pos,
-                            DTSounds.ZAOYIN.get(),
-                            SoundSource.BLOCKS,
-                            1.0F,
-                            1.0F);
+                if (craftItem(recipe.get())) {
+                    resetProgress();
+                    if (!level.isClientSide()&& DTConfig.switch_sound()) {
+                        level.playSound(null, pos,
+                                DTSounds.ZAOYIN.get(),
+                                SoundSource.BLOCKS,
+                                1.0F,
+                                1.0F);
+                    }
                 }
             }
         } else {
@@ -73,11 +74,15 @@ public class EssenceConversionMachineBlockEntity extends DTBaseProcessingBlockEn
         }
     }
 
-    private <T extends InputOutputRecipe> void craftItem(T recipe) {
-        if (!RecipeOutputUtil.consumeInputs(recipe, itemStackHandler, List.of(INPUT_SLOT_1, INPUT_SLOT_2))) {
-            return;
+    private <T extends InputOutputRecipe> boolean craftItem(T recipe) {
+        // 产物放不下时不要扣原料，本次不结算，保留进度下个 tick 重试
+        if (!RecipeOutputUtil.canFitOutputs(recipe.getOutputs(), getSlotsOutputItemStack())) {
+            return false;
         }
-        RecipeOutputUtil.produceOutputs(recipe.getOutputs(), itemStackHandler, List.of(2));
+        if (!RecipeOutputUtil.consumeInputs(recipe, itemStackHandler, List.of(INPUT_SLOT_1, INPUT_SLOT_2))) {
+            return false;
+        }
+        return RecipeOutputUtil.produceOutputs(recipe.getOutputs(), itemStackHandler, List.of(2));
     }
 
     private void resetProgress() {

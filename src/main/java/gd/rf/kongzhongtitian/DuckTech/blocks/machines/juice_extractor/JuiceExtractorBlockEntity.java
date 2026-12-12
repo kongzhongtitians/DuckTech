@@ -157,8 +157,9 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements MenuProvid
                 recipeProgress++;
                 changed = true;
                 if (recipeProgress >= recipeMaxProgress) {
-                    craftItem(recipe.get());
-                    recipeProgress = 0;
+                    if (craftItem(recipe.get())) {
+                        recipeProgress = 0;
+                    }
                 }
             } else {
                 // 无匹配配方或输出放不下时，进度归零
@@ -190,11 +191,16 @@ public class JuiceExtractorBlockEntity extends BlockEntity implements MenuProvid
                 List.of(itemHandler.getStackInSlot(SLOT_OUTPUT)));
     }
 
-    private void craftItem(JuiceExtractorRecipe recipe) {
-        if (!RecipeOutputUtil.consumeInputs(recipe, itemHandler, List.of(SLOT_INPUT, SLOT_BUCKET))) {
-            return;
+    private boolean craftItem(JuiceExtractorRecipe recipe) {
+        // 产物放不下时不要扣原料，本次不结算，保留进度下个 tick 重试
+        if (!RecipeOutputUtil.canFitOutputs(recipe.getOutputs(),
+                List.of(itemHandler.getStackInSlot(SLOT_OUTPUT)))) {
+            return false;
         }
-        RecipeOutputUtil.produceOutputs(recipe.getOutputs(), itemHandler, List.of(SLOT_OUTPUT));
+        if (!RecipeOutputUtil.consumeInputs(recipe, itemHandler, List.of(SLOT_INPUT, SLOT_BUCKET))) {
+            return false;
+        }
+        return RecipeOutputUtil.produceOutputs(recipe.getOutputs(), itemHandler, List.of(SLOT_OUTPUT));
     }
 
     /** 判断物品类型是否为任一 juice_extractor 配方的输入（配方数据驱动） */

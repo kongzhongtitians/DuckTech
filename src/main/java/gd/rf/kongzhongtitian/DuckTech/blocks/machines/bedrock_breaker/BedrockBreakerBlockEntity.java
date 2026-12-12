@@ -4,6 +4,7 @@ import gd.rf.kongzhongtitian.DuckTech.blocks.reg.DTBlockEntity;
 import gd.rf.kongzhongtitian.DuckTech.items.DTItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -29,17 +30,20 @@ public class BedrockBreakerBlockEntity extends BlockEntity {
         List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, area);
 
         for (ItemEntity itemEntity : items) {
-            if (itemEntity.getItem().getCount() == 64 &&
-                    itemEntity.getItem().is(DTItems.VOID_ESSENCE.get())) {
-
-                itemEntity.discard();
-
-                BlockPos below = worldPosition.below();
-                if (level.getBlockState(below).is(Blocks.BEDROCK)) {
-                    level.setBlock(below, Blocks.AIR.defaultBlockState(), 3);
-                }
-                break;
+            ItemStack stack = itemEntity.getItem();
+            if (stack.getCount() != 64 || !stack.is(DTItems.VOID_ESSENCE.get())) {
+                continue;
             }
+
+            BlockPos below = worldPosition.below();
+            // 先确认脚下是基岩，再丢弃精华；否则精华会凭空消失
+            if (!level.getBlockState(below).is(Blocks.BEDROCK)) {
+                continue;
+            }
+
+            itemEntity.discard();
+            level.setBlock(below, Blocks.AIR.defaultBlockState(), 3);
+            break;
         }
     }
 }

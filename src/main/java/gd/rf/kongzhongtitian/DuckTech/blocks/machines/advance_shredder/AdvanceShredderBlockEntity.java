@@ -63,8 +63,9 @@ public class AdvanceShredderBlockEntity extends DTBaseProcessingBlockEntity impl
             setChanged();
 
             if (progress >= maxProgress) {
-                craftItem(advanceRecipe.get());
-                resetProgress();
+                if (craftItem(advanceRecipe.get())) {
+                    resetProgress();
+                }
             }
         } else if (basicRecipe.isPresent() && hasRecipe(DTRecipe.SHREDDER_RECIPE.get())) {
             // 基础配方统一使用20 ticks处理时间
@@ -76,28 +77,32 @@ public class AdvanceShredderBlockEntity extends DTBaseProcessingBlockEntity impl
             setChanged();
 
             if (progress >= maxProgress) {
-                craftItem(basicRecipe.get());
-                if (!level.isClientSide()&& DTConfig.switch_sound()) {
-                    level.playSound(null, pos,
-                            DTSounds.ZAOYIN.get(),
-                            SoundSource.BLOCKS,
-                            1.0F,
-                            1.0F);
+                if (craftItem(basicRecipe.get())) {
+                    if (!level.isClientSide()&& DTConfig.switch_sound()) {
+                        level.playSound(null, pos,
+                                DTSounds.ZAOYIN.get(),
+                                SoundSource.BLOCKS,
+                                1.0F,
+                                1.0F);
+                    }
+                    resetProgress();
                 }
-                resetProgress();
             }
         } else {
             resetProgress();
         }
     }
 
-    private <T extends InputOutputRecipe> void craftItem(T recipe){
+    private <T extends InputOutputRecipe> boolean craftItem(T recipe){
 
-        if (!RecipeOutputUtil.consumeInputs(recipe, itemStackHandler, List.of(0,1))) {
-            return; // 原料被抽走/不足时不产出，防止无消耗出货
+        // 产物放不下时不要扣原料，本次不结算，保留进度下个 tick 重试
+        if (!RecipeOutputUtil.canFitOutputs(recipe.getOutputs(), getSlotsOutputItemStack())) {
+            return false;
         }
-        RecipeOutputUtil.produceOutputs(recipe.getOutputs(), itemStackHandler, List.of(2,3,4));
-
+        if (!RecipeOutputUtil.consumeInputs(recipe, itemStackHandler, List.of(0,1))) {
+            return false; // 原料被抽走/不足时不产出，防止无消耗出货
+        }
+        return RecipeOutputUtil.produceOutputs(recipe.getOutputs(), itemStackHandler, List.of(2,3,4));
     }
 
 
