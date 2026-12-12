@@ -20,6 +20,7 @@ import gd.rf.kongzhongtitian.DuckTech.blocks.machines.meow_machine.*;
 import gd.rf.kongzhongtitian.DuckTech.blocks.machines.shredder.Shredder;
 import gd.rf.kongzhongtitian.DuckTech.blocks.machines.thermal_essence_maker.ThermalEssenceMaker;
 import gd.rf.kongzhongtitian.DuckTech.blocks.machines.void_essence_collector.VoidEssenceCollector;
+import gd.rf.kongzhongtitian.DuckTech.blocks.machines.melting_stone.MeltingStone;
 import gd.rf.kongzhongtitian.DuckTech.blocks.rubber_sapling.RubberSaplingBlock;
 import gd.rf.kongzhongtitian.DuckTech.items.DTItems;
 import net.minecraft.world.level.block.Blocks;
@@ -134,6 +135,17 @@ public class DTBlocks {
                     .mapColor(MapColor.METAL)
                     .sound(SoundType.METAL)
                     .strength(3.5F, 6.0F);
+
+    // 熔石：属性与普通石头一致（外观也引用原版石头贴图）
+    private static final BlockBehaviour.Properties MELTING_STONE_PROPERTIES =
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .sound(SoundType.STONE)
+                    .strength(1.5F, 6.0F)
+                    .requiresCorrectToolForDrops();
+
+    public static final RegistryObject<Block> MELTING_STONE = registerBlock("melting_stone",
+            () -> new MeltingStone(MELTING_STONE_PROPERTIES));
 
     private static final BlockBehaviour.Properties WOOD_PROPERTIES =
             BlockBehaviour.Properties.of()
