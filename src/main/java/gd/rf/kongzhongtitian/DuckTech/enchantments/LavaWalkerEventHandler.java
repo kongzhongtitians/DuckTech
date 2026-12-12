@@ -1,6 +1,7 @@
 package gd.rf.kongzhongtitian.DuckTech.enchantments;
 
 import gd.rf.kongzhongtitian.DuckTech.DuckTech;
+import gd.rf.kongzhongtitian.DuckTech.blocks.reg.DTBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -43,7 +44,7 @@ public class LavaWalkerEventHandler {
                 playerPos.offset(radius, 0, radius))) {
             // 只转换熔岩
             if (level.getFluidState(pos).getType() == Fluids.LAVA) {
-                level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+                level.setBlockAndUpdate(pos, DTBlocks.MELTING_STONE.get().defaultBlockState());
             }
         }
     }
