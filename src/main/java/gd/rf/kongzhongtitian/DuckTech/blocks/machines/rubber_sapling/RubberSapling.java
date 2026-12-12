@@ -1,4 +1,4 @@
-package gd.rf.kongzhongtitian.DuckTech.blocks.rubber_sapling;
+package gd.rf.kongzhongtitian.DuckTech.blocks.machines.rubber_sapling;
 
 import gd.rf.kongzhongtitian.DuckTech.DuckTech;
 import net.minecraft.resources.ResourceKey;
@@ -13,9 +13,9 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.material.MapColor;
 import org.jetbrains.annotations.Nullable;
 
-public class RubberSaplingBlock extends SaplingBlock {
+public class RubberSapling extends SaplingBlock {
 
-    public RubberSaplingBlock() {
+    public RubberSapling() {
         super(new RubberTreeGrower(),
                 BlockBehaviour.Properties.of()
                         .mapColor(MapColor.PLANT)

@@ -21,7 +21,7 @@ import gd.rf.kongzhongtitian.DuckTech.blocks.machines.shredder.Shredder;
 import gd.rf.kongzhongtitian.DuckTech.blocks.machines.thermal_essence_maker.ThermalEssenceMaker;
 import gd.rf.kongzhongtitian.DuckTech.blocks.machines.void_essence_collector.VoidEssenceCollector;
 import gd.rf.kongzhongtitian.DuckTech.blocks.machines.melting_stone.MeltingStone;
-import gd.rf.kongzhongtitian.DuckTech.blocks.rubber_sapling.RubberSaplingBlock;
+import gd.rf.kongzhongtitian.DuckTech.blocks.machines.rubber_sapling.RubberSapling;
 import gd.rf.kongzhongtitian.DuckTech.items.DTItems;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -181,7 +181,7 @@ public class DTBlocks {
         .forceSolidOff()
     ));
 
-    public static final RegistryObject<Block> RUBBER_SAPLING = registerBlock("rubber_sapling", RubberSaplingBlock::new);
+    public static final RegistryObject<Block> RUBBER_SAPLING = registerBlock("rubber_sapling", RubberSapling::new);
 
 
     //机器
