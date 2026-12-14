@@ -40,14 +40,17 @@ public class DTKeyMappings {
     }
 
     public static void loadKey(){
+        // 技能 1 = 冰霜行者
         while (DTKeyMappings.ARMOR_SKILL_1.consumeClick()) {
-            ButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
+            ButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket(TogglePacket.SKILL_FROST_WALKER));
         }
+        // 技能 2 = 水下呼吸
         while (DTKeyMappings.ARMOR_SKILL_2.consumeClick()) {
-            ButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
+            ButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket(TogglePacket.SKILL_WATER_BREATHING));
         }
+        // 技能 3 = 水下速掘
         while (DTKeyMappings.ARMOR_SKILL_3.consumeClick()) {
-            ButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket());
+            ButtonPacketRegister.CHANNEL.sendToServer(new TogglePacket(TogglePacket.SKILL_HASTE));
         }
     }
 }

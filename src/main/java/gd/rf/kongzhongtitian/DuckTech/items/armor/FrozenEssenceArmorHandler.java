@@ -2,7 +2,6 @@ package gd.rf.kongzhongtitian.DuckTech.items.armor;
 
 import gd.rf.kongzhongtitian.DuckTech.keys.TogglePacket;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -43,12 +42,6 @@ public class FrozenEssenceArmorHandler {
         return min;
     }
 
-    private static boolean isFrostWalkerEnabled(Player player) {
-        CompoundTag tag = player.getPersistentData();
-        return !tag.contains(TogglePacket.ENABLED_TAG)
-                || tag.getBoolean(TogglePacket.ENABLED_TAG);
-    }
-
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) {
@@ -63,11 +56,15 @@ public class FrozenEssenceArmorHandler {
             return;
         }
 
-        if (minSetLevel(player) >= 10) {
+        int minLevel = minSetLevel(player);
+
+        // 技能 2：水下呼吸（最低等级 ≥ 10，受技能 2 开关控制）
+        if (minLevel >= 10 && TogglePacket.isEnabled(player, TogglePacket.SKILL_WATER_BREATHING)) {
             player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 60, 0, false, false));
         }
 
-        if (minSetLevel(player) >= 5 && isFrostWalkerEnabled(player)) {
+        // 技能 1：冰霜行者（最低等级 ≥ 5，受技能 1 开关控制）
+        if (minLevel >= 5 && TogglePacket.isEnabled(player, TogglePacket.SKILL_FROST_WALKER)) {
             Level level = player.level();
             BlockPos pos = player.blockPosition();
             FrostWalkerEnchantment.onEntityMoved(player, level, pos, 2);
@@ -75,15 +72,16 @@ public class FrozenEssenceArmorHandler {
     }
 
     /**
-     * （抵消原版水中 1/5 的挖掘惩罚，等效于“水下速掘”附魔）。
+     * 技能 3：水下速掘（最低等级 ≥ 15，受技能 3 开关控制）。
+     * 抵消原版水中 1/5 的挖掘惩罚，等效于“水下速掘”附魔。
      */
     @SubscribeEvent
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
         Player player = event.getEntity();
-        if (minSetLevel(player) >= 15) {
-            if (hasFullSet(player) && player.isEyeInFluid(FluidTags.WATER)) {
-                event.setNewSpeed(event.getOriginalSpeed() * 5.0F);
-            }
+        if (player.isEyeInFluid(FluidTags.WATER)
+                && minSetLevel(player) >= 15
+                && TogglePacket.isEnabled(player, TogglePacket.SKILL_HASTE)) {
+            event.setNewSpeed(event.getOriginalSpeed() * 5.0F);
         }
     }
 }

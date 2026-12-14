@@ -23,14 +23,15 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * 冷冻精华盔甲。等级通过物品 NBT 标签 "Level"（1~5）判定，不区分物品 id。
- * - 护甲值随等级提升（1~5 级分别对应 1/4/5/2 → 3/7/8/4 等防御数组）
+ * 冷冻精华盔甲。等级通过物品 NBT 标签 "Level"（1~20）判定，不区分物品 id。
+ * - 护甲值随等级提升（使用 BasicEssenceArmorItem 的 20 级防御表）
  * - 耐久基准来自 FrozenEssenceArmorMaterial
  * 未设置标签时默认按 1 级处理。
  * 自动降级替换：非 1 级的盔甲耐久耗尽时不会损坏，而是自动降低 1 级并回满耐久；
  * 1 级盔甲耐久耗尽则按原版逻辑正常损坏消失。
- * 套装效果见 FrozenEssenceArmorHandler：
- * 集齐四件 → 水下呼吸 + 水下速掘；四件套均 ≥3 级 → 冰霜行者。
+ * 套装效果见 FrozenEssenceArmorHandler（均需集齐四件，门槛取四件最低等级）：
+ * 技能 1 冰霜行者 ≥5 级、技能 2 水下呼吸 ≥10 级、技能 3 水下速掘 ≥15 级，
+ * 三个技能分别由三个按键独立开关。
  */
 public class FrozenEssenceArmorItem extends ArmorItem {
 
@@ -50,7 +51,7 @@ public class FrozenEssenceArmorItem extends ArmorItem {
         super(material, type, properties);
     }
 
-    /** 读取物品的等级，越界时夹到 1~3，未设置返回 1。 */
+    /** 读取物品的等级，越界时夹到 1~20，未设置返回 1。 */
     public static int getLevel(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         if (tag != null && tag.contains(LEVEL_TAG, CompoundTag.TAG_INT)) {
@@ -60,7 +61,7 @@ public class FrozenEssenceArmorItem extends ArmorItem {
         return 1;
     }
 
-    /** 设置物品等级（夹到 1~3）。 */
+    /** 设置物品等级（夹到 1~20）。 */
     public static void setLevel(ItemStack stack, int level) {
         stack.getOrCreateTag().putInt(LEVEL_TAG, Math.max(1, Math.min(MAX_LEVEL, level)));
     }

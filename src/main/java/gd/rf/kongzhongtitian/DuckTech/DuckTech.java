@@ -34,8 +34,7 @@ public class DuckTech {
 
     public static final Logger LOGGER = LogManager.getLogger();
 
-    public DuckTech(FMLJavaModLoadingContext context)
-    {
+    public DuckTech(FMLJavaModLoadingContext context) {
         LOGGER.info("|----l  |    |  /----  |  / --------- |----  /----  |");
         LOGGER.info("|     | |    | |     l | /      |     |     |     l |");
         LOGGER.info("|     | |    | |       |/       |     |     |       |");
@@ -48,7 +47,7 @@ public class DuckTech {
         IEventBus modEventBus = context.getModEventBus();
         modEventBus.addListener(this::onConstructMod);
 
-        if(FMLLoader.getDist().isClient()){
+        if (FMLLoader.getDist().isClient()) {
             modEventBus.addListener(DTClientEvents::onClientSetup);
         }
 
@@ -64,26 +63,19 @@ public class DuckTech {
         DTEnchantments.ENCHANTMENTS.register(modEventBus);
         LOGGER.info("DuckTech Has Loaded");
     }
+
     private void onConstructMod(final FMLConstructModEvent event) {
         // 在这里处理 FMLConstructModEvent
     }
 
     @OnlyIn(Dist.CLIENT)
-    public static class DTClientEvents{
+    public static class DTClientEvents {
         @OnlyIn(Dist.CLIENT)
-        public static void onClientSetup(FMLClientSetupEvent event){
-            if(DTBlocks.MEOW_MACHINE!=null){
+        public static void onClientSetup(FMLClientSetupEvent event) {
+            if (DTBlocks.MEOW_MACHINE != null) {
                 ItemBlockRenderTypes.setRenderLayer(DTBlocks.MEOW_MACHINE.get(), RenderType.cutout());
                 LOGGER.info("DuckTech Client Setup.");
             }
         }
-    }
-
-    @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) {
-            return;
-        }
-        DTKeyMappings.loadKey();
     }
 }

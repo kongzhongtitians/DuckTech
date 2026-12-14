@@ -146,6 +146,12 @@
   "gui.ducktech.armor_skill_1": "盔甲技能 1",
   "gui.ducktech.armor_skill_2": "盔甲技能 2",
   "gui.ducktech.armor_skill_3": "盔甲技能 3",
+  "gui.ducktech.frost_walker": "冰霜行者",
+  "gui.ducktech.water_breathing": "水下呼吸",
+  "gui.ducktech.haste": "水下速掘",
+  "gui.ducktech.state": "%s：%s",
+  "gui.ducktech.on": "开启",
+  "gui.ducktech.off": "关闭",
 
   "block.ducktech.meow_machine": "喵呜机 (精华转化机)",
 

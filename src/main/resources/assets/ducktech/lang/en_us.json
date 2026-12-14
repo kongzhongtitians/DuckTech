@@ -146,6 +146,12 @@
   "gui.ducktech.armor_skill_1": "Armor Skill 1",
   "gui.ducktech.armor_skill_2": "Armor Skill 2",
   "gui.ducktech.armor_skill_3": "Armor Skill 3",
+  "gui.ducktech.frost_walker": "Frost Walker",
+  "gui.ducktech.water_breathing": "Water Breathing",
+  "gui.ducktech.haste": "Aqua Affinity",
+  "gui.ducktech.state": "%s: %s",
+  "gui.ducktech.on": "ON",
+  "gui.ducktech.off": "OFF",
 
   "block.ducktech.meow_machine": "Meow Machine (Essence Conversion Machine)",
 
